@@ -30,6 +30,8 @@
   <remove-project name="LineageOS/android_hardware_qcom-caf_common" />
   <remove-project name="LineageOS/android_vendor_qcom_opensource_dataservices" />
   <remove-project name="LineageOS/android_vendor_qcom_opensource_vibrator" />
+  <remove-project name="LineageOS/android_device_qcom_sepolicy" path="device/qcom/sepolicy-legacy-um" />
+  <project path="device/qcom/sepolicy-legacy-um" name="android_device_qcom_sepolicy-legacy-um" remote="p7x" groups="qcom,sdm660" />
   <project path="hardware/mainline/qcom" name="android_hardware_mainline_qcom" remote="p7x" />
   <project path="hardware/qcom-caf/common" name="android_hardware_qcom-caf_common" remote="p7x" groups="qcom" >
     <!-- add guard for AOSP hardware/qcom dir -->
