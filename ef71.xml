@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <remote name="p7x"
+          fetch="https://github.com/Pantech-msm8937-linux-7-x"
+          revision="refs/heads/lineage-19.1" />
+
+  <!-- Device -->
+  <project path="device/pantech/ef71" name="android_device_pantech_ef71" remote="p7x" />
+  <project path="kernel/pantech/msm8937" name="android_kernel_pantech_msm8937" remote="p7x" revision="refs/heads/master" />
+  <project path="vendor/pantech/ef71" name="android_vendor_pantech_ef71" remote="p7x" />
+  <project path="hardware/sony/timekeep" name="LineageOS/android_hardware_sony_timekeep" remote="github" />
+
+  <!-- Kernel toolchain: the 7.3 kernel needs clang 15 or later, 19.1 ships
+       clang 12. The .find-ignore keeps Soong out of the second copy. -->
+  <project path="prebuilts/clang/kernel/aosp/linux-x86" name="platform/prebuilts/clang/host/linux-x86" remote="aosp" revision="refs/tags/android-14.0.0_r67" clone-depth="1" >
+    <copyfile src="README.md" dest="prebuilts/clang/kernel/aosp/.find-ignore" />
+  </project>
+
+  <!-- Frameworks -->
+  <remove-project name="LineageOS/android_frameworks_base" />
+  <remove-project name="LineageOS/android_frameworks_native" />
+  <project path="frameworks/base" name="android_frameworks_base" remote="p7x" groups="pdk-cw-fs,pdk-fs" />
+  <project path="frameworks/native" name="android_frameworks_native" remote="p7x" groups="pdk" />
+
+  <!-- Graphics -->
+  <remove-project name="platform/external/drm_hwcomposer" />
+  <remove-project name="platform/external/libdrm" />
+  <project path="external/drm_hwcomposer" name="android_external_drm_hwcomposer" remote="p7x" revision="refs/heads/lineage-21.0" groups="drm_hwcomposer,pdk-fs" />
+  <project path="external/libdrm" name="android_external_libdrm" remote="p7x" groups="pdk" />
+  <project path="external/mesa" name="android_external_mesa" remote="p7x" revision="refs/heads/a5xx-dev" clone-depth="1" />
+
+  <!-- Audio, media, memory -->
+  <remove-project name="platform/external/minijail" />
+  <remove-project name="platform/external/v4l2_codec2" />
+  <remove-project name="platform/system/memory/lmkd" />
+  <project path="external/minijail" name="android_external_minijail" remote="p7x" groups="pdk" />
+  <project path="external/tinyhal" name="android_external_tinyhal" remote="p7x" />
+  <project path="external/v4l2_codec2" name="android_external_v4l2_codec2" remote="p7x" groups="pdk" />
+  <project path="system/memory/lmkd" name="android_system_memory_lmkd" remote="p7x" groups="pdk" />
+
+  <!-- Qualcomm -->
+  <remove-project name="LineageOS/android_device_qcom_sepolicy" path="device/qcom/sepolicy-legacy-um" />
+  <remove-project name="LineageOS/android_vendor_qcom_opensource_dataservices" />
+  <remove-project name="LineageOS/android_vendor_qcom_opensource_vibrator" />
+  <project path="device/qcom/sepolicy-legacy-um" name="android_device_qcom_sepolicy-legacy-um" remote="p7x" groups="qcom,sdm660" />
+  <project path="hardware/mainline/qcom" name="android_hardware_mainline_qcom" remote="p7x" />
+  <project path="vendor/qcom/opensource/dataservices" name="android_vendor_qcom_opensource_dataservices" remote="p7x" groups="qcom,sdm845" />
+  <project path="vendor/qcom/opensource/vibrator" name="android_vendor_qcom_opensource_vibrator" remote="p7x" groups="qcom,lahaina" />
+
+  <!-- Lineage -->
+  <remove-project name="LineageOS/android_lineage-sdk" />
+  <remove-project name="LineageOS/android_vendor_lineage" />
+  <project path="lineage-sdk" name="android_lineage-sdk" remote="p7x" />
+  <project path="vendor/lineage" name="android_vendor_lineage" remote="p7x" />
+</manifest>
