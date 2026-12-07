@@ -22,6 +22,10 @@
   <project path="frameworks/base" name="android_frameworks_base" remote="p7x" groups="pdk-cw-fs,pdk-fs" />
   <project path="frameworks/native" name="android_frameworks_native" remote="p7x" groups="pdk" />
 
+  <!-- Connectivity -->
+  <remove-project name="LineageOS/android_system_connectivity_wificond" />
+  <project path="system/connectivity/wificond" name="android_system_connectivity_wificond" remote="p7x" />
+
   <!-- Graphics -->
   <remove-project name="platform/external/drm_hwcomposer" />
   <remove-project name="platform/external/libdrm" />
