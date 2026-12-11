@@ -8,6 +8,6 @@ Branches:
 
 ```
 repo init -u https://github.com/LineageOS/android.git -b lineage-19.1 --git-lfs
-git clone -b lineage-19.1 https://github.com/Pantech-msm8937-linux-7-x/local_manifests .repo/local_manifests
+git clone -b lineage-19.1 https://github.com/Pantech-device-mainline-project/local_manifests .repo/local_manifests
 repo sync
 ```
